@@ -1,0 +1,10 @@
+node_modules/
+dist/
+debug.log
+.DS_Store
+*.log
+
+# Exclude heavy local audit renders & backup archives
+audit/*.zip
+audit/**/*.png
+audit/**/*.jpg

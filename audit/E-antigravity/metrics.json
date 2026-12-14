@@ -1,0 +1,16 @@
+{
+  "desktop": {
+    "uiFcpMs": 2084,
+    "sceneReadyMs": 8560,
+    "drawCalls": 317,
+    "triangles": 127639,
+    "geometries": 251,
+    "textures": 55,
+    "fpsSwiftShader": 1.4
+  },
+  "mobile": {
+    "uiFcpMs": 92,
+    "sceneReadyMs": 912
+  },
+  "errors": []
+}

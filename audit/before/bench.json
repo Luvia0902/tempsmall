@@ -1,0 +1,106 @@
+{
+  "round": "before",
+  "browser": "151.0.7922.34",
+  "method": "Fresh browser contexts, loopback uncompressed, DPR 1. Milliseconds since navigation. UI from Paint Timing and reset button Element Timing. Full scene estimated by synchronized center read after ready, then next RAF. Idle window 500 ms. One warm-up plus six synchronized orbit frames. Single run per viewport, no physical display measurement.",
+  "desktop": {
+    "width": 2048,
+    "height": 1152,
+    "dpr": 1,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "uiFCP": 156,
+    "uiButton": 156,
+    "resetVisible": true,
+    "readyMs": 1570,
+    "sceneDrawnMs": 2027.4000000059605,
+    "sceneVisibleEstimateMs": 2048.0999999940395,
+    "render": {
+      "frame": 1,
+      "calls": 1155,
+      "triangles": 83878,
+      "points": 0,
+      "lines": 0
+    },
+    "memory": {
+      "geometries": 1155,
+      "textures": 46
+    },
+    "idle": {
+      "elapsedMs": 729.0999999940395,
+      "extraFrames": 5
+    },
+    "frameMs": [
+      765.5999999940395,
+      812.7000000178814,
+      758.7999999821186,
+      684.8000000119209,
+      783.6999999880791,
+      796.4000000059605
+    ],
+    "fps": 1.303780964797914,
+    "resources": [
+      {
+        "path": "/",
+        "bytes": 1713
+      },
+      {
+        "path": "/assets/index-D0bgadez.js",
+        "bytes": 555856
+      }
+    ],
+    "totalBytes": 557569,
+    "errors": [],
+    "warnings": [
+      "[.WebGL-0x65e4001c0e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels",
+      "[.WebGL-0x65e4001c0e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+    ]
+  },
+  "mobile": {
+    "width": 390,
+    "height": 844,
+    "dpr": 1,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "uiFCP": 40,
+    "uiButton": 40,
+    "resetVisible": true,
+    "readyMs": 647.7000000178814,
+    "sceneDrawnMs": 883.3000000119209,
+    "sceneVisibleEstimateMs": 923.3000000119209,
+    "render": {
+      "frame": 1,
+      "calls": 639,
+      "triangles": 33382,
+      "points": 0,
+      "lines": 0
+    },
+    "memory": {
+      "geometries": 1081,
+      "textures": 33
+    },
+    "idle": {
+      "elapsedMs": 976.1999999880791,
+      "extraFrames": 7
+    },
+    "frameMs": [
+      222.69999998807907,
+      222.10000002384186,
+      181.39999997615814,
+      187.10000002384186,
+      217.2999999821186,
+      226
+    ],
+    "fps": 4.77478911350347,
+    "resources": [
+      {
+        "path": "/",
+        "bytes": 1713
+      },
+      {
+        "path": "/assets/index-D0bgadez.js",
+        "bytes": 555856
+      }
+    ],
+    "totalBytes": 557569,
+    "errors": [],
+    "warnings": []
+  }
+}

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>玉皇宮｜立體書視覺比對</title>
+<style>
+*{box-sizing:border-box}body{max-width:1800px;margin:auto;background:#1c2927;color:#f8efd9;padding:1.3vw 2.4vw;font-family:"Microsoft JhengHei",sans-serif}
+header,nav,.choices{display:flex;align-items:center;gap:10px;flex-wrap:wrap}h1{font-size:clamp(18px,2vw,28px);margin:0;margin-right:auto;letter-spacing:.07em;font-family:serif}
+button,a{font:inherit;font-size:14px;color:inherit;background:transparent;border:1px solid #a99e7759;border-radius:6px;padding:7px 11px;text-decoration:none}
+button{cursor:pointer}button:hover,a:hover{border-color:#e4bb79}button[aria-pressed=true]{color:#232923;background:#eacc96}nav{margin:16px 0}
+.choices{gap:4px}input{accent-color:#eacc96;max-width:30vw}output{font-size:13px;min-width:38px}main{position:relative;aspect-ratio:16/9;background:#efe7d8;overflow:hidden;border-radius:4px}
+img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain}#split{display:none;position:absolute;top:0;bottom:0;background:#f2c068;width:2px;box-shadow:0 0 5px #2117}
+p{font-size:14px;line-height:1.7;color:#ddd1bd;margin:12px 0}.links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:15px}
+main.phone{aspect-ratio:390/844;max-height:76vh;margin:auto}main.phone #reference{display:none}
+</style>
+<header><h1>玉皇宮　立體紙雕書</h1><div class="choices" id="rounds"></div></header>
+<nav><div class="choices" id="modes"></div><input type="range" id="slider" min="0" max="100" value="50" aria-label="實景佔比"><output id="number"></output></nav>
+<main id="frame"><img id="reference" src="reference.webp" alt="原始參考圖"><img id="scene" alt="Three.js 實景"><div id="split"></div></main>
+<p id="note"></p><div class="links" id="links"></div>
+<script>
+const el=id=>document.getElementById(id)
+const names=['修改前','A 構圖','B 建築','C 人物','D 庭院','E 紙雕與光影']
+const folders=['before','A','B','C','D','E']
+const modes=['實景','原圖','疊圖','左右滑動','上一輪','手機全貌']
+let round=5,mode=0
+function group(id,items,select){
+  items.forEach((label,i)=>{
+    const b=document.createElement('button')
+    b.textContent=label
+    b.onclick=()=>{select(i);draw()}
+    el(id).append(b)
+  })
+}
+function press(id,n){[...el(id).children].forEach((b,i)=>b.setAttribute('aria-pressed',String(n===i)))}
+function draw(){
+ const folder=folders[round], prev=folders[Math.max(0,round-1)]
+ press('rounds',round);press('modes',mode)
+ const n=el('slider').value, scene=el('scene')
+ el('frame').classList.toggle('phone',mode===5)
+ el('slider').hidden=el('number').hidden=mode!==2&&mode!==3
+ el('number').value=n+'%'
+ const src=mode===5?folder+'/mobile.png':(mode===4?prev:folder)+'/desktop.png'
+ if(scene.getAttribute('src')!==src)scene.src=src
+ scene.style.opacity=mode===1?0:mode===2?n/100:1
+ scene.style.clipPath=mode===3?'inset(0 0 0 '+(100-n)+'%)':'none'
+ el('split').style.cssText='display:'+(mode===3?'block':'none')+';left:'+(100-n)+'%'
+ el('note').textContent=names[round]+'　｜　'+(['桌面實景　2048 × 1152','使用者提供的原始紙雕參考圖','移動滑桿調整實景透明度，預設 50%。','左為原圖，右為實景。移動滑桿檢視輪廓。',names[Math.max(0,round-1)]+' 的桌面實景','Chromium 直式模擬　390 × 844，DPR 1'][mode])
+ el('links').replaceChildren()
+ for(const [name,file] of [['原始參考圖','reference.webp'],['修正前',prev+'/desktop.png'],['實景原尺寸',folder+'/desktop.png'],['兩圖並排',folder+'/pair.png'],['50% 疊圖',folder+'/overlay.png'],['手機截圖',folder+'/mobile.png'],['外框差異',folder+'/bounds.md'],['驗收紀錄','report.md']]){
+   const a=document.createElement('a');a.href=file;a.textContent=name;a.target='_blank';el('links').append(a)
+ }
+}
+group('rounds',names,i=>round=i)
+group('modes',modes,i=>{mode=i;el('slider').value=50})
+el('slider').oninput=draw;draw()
+</script></html>

@@ -1,0 +1,28 @@
+{
+  "startPos": [
+    -4.39,
+    0.07,
+    8.89
+  ],
+  "midPos": [
+    -1.88,
+    0.07,
+    5.31
+  ],
+  "maxLegSwing": 0.559,
+  "upperPos": [
+    -4.03,
+    1.41,
+    -7.06
+  ],
+  "climbedToUpperTerrace": true,
+  "finalCourtyardPos": [
+    -2.67,
+    0.07,
+    4.37
+  ],
+  "followActive": true,
+  "resetOk": true,
+  "mobileJoystickVisible": true,
+  "errors": []
+}
